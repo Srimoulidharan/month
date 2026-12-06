@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: monthwise
+    runtime: node
+    plan: starter            # persistent disks need a paid instance
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DB_PATH
+        value: /var/data/monthwise.db
+    disk:
+      name: monthwise-data
+      mountPath: /var/data
+      sizeGB: 1
